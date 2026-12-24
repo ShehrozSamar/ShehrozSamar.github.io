@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Shehroz Samar — Linux System Administrator, Junior DevOps Engineer and IT Support Engineer based in Jeddah, Saudi Arabia." />
+<link rel="icon" href="data:," />
+<title>Shehroz Samar — Linux System Administrator &amp; Junior DevOps Engineer</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f7f3; --bg-soft:#fbfbf8; --card:#ffffff; --ink:#101613; --muted:#55615a;
+    --faint:#7c877f; --line:#e3e6df; --line-strong:#d4d9d0;
+    --green:#077a55; --green-dark:#066647; --green-soft:#e2f2ea; --green-tint:#eef6f1;
+    --chip:#f4f5f1; --term-bg:#0e1512; --term-ink:#d7e6dc; --term-dim:#8fa89a;
+    --shadow:0 24px 60px -28px rgba(16,40,30,.28);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0c100e; --bg-soft:#0f1411; --card:#131916; --ink:#eef3ef; --muted:#a7b3aa;
+      --faint:#7e8b81; --line:#222a25; --line-strong:#2c362f;
+      --green:#2fbf8f; --green-dark:#25a87b; --green-soft:#143327; --green-tint:#101d17;
+      --chip:#1a211c; --shadow:0 24px 60px -28px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c100e; --bg-soft:#0f1411; --card:#131916; --ink:#eef3ef; --muted:#a7b3aa;
+    --faint:#7e8b81; --line:#222a25; --line-strong:#2c362f;
+    --green:#2fbf8f; --green-dark:#25a87b; --green-soft:#143327; --green-tint:#101d17;
+    --chip:#1a211c; --shadow:0 24px 60px -28px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--green);color:#fff}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* scroll progress */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--green);z-index:60}
+
+  /* nav */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:14px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;font-size:16.5px;letter-spacing:-.01em;margin-right:auto;min-height:44px}
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);
+    display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;flex:none;white-space:nowrap;line-height:1;
+  }
+  .brand .mark em{font-style:normal;color:var(--green)}
+  nav.links{display:flex;align-items:center;gap:2px}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;
+    padding:9px 13px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--chip)}
+  nav.links a.active{color:var(--ink);background:var(--chip);font-weight:600}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;
+    text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 16px;border-radius:10px;min-height:40px;
+  }
+  .nav-cta:hover{background:var(--green-dark)}
+  .icon-btn{
+    width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--muted);display:grid;place-items:center;flex:none;
+  }
+  .icon-btn:hover{color:var(--ink)}
+  .icon-btn svg{width:18px;height:18px}
+  .menu-btn{display:none}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;
+    background-position:center top;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 82% 30%,color-mix(in srgb,var(--green) 16%,transparent),transparent 70%),
+      linear-gradient(var(--bg) 0%,transparent 18%,transparent 78%,var(--bg) 100%);
+  }
+  .hero .wrap{position:relative;padding:84px 24px 96px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;background:var(--card);
+    border:1px solid var(--line-strong);border-radius:999px;padding:7px 16px 7px 13px;
+    font-size:14px;color:var(--muted);box-shadow:0 4px 16px -10px rgba(16,40,30,.3);
+  }
+  .pill b{color:var(--ink);font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 45%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h1{
+    font-family:"Inter Tight","Inter",sans-serif;font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(52px,7.2vw,84px);line-height:1.02;margin:26px 0 0;
+  }
+  .roles{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:15.5px;font-weight:600;line-height:1.9;margin:24px 0 0}
+  .roles .sep{color:var(--faint);font-weight:400;padding:0 4px}
+  .lede{font-size:20px;line-height:1.6;color:var(--muted);margin:20px 0 0;max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15.5px;
+    padding:13px 24px;border-radius:11px;min-height:50px;border:1px solid transparent;transition:transform .15s ease,background .15s ease;
+  }
+  .btn svg{width:17px;height:17px}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-ghost{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--faint)}
+  .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:40px;color:var(--muted);font-size:14.5px}
+  .hero-meta .loc{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{width:16px;height:16px;color:var(--faint)}
+  .hero-meta a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:500;padding:6px 2px;min-height:36px}
+  .hero-meta a:hover{color:var(--green)}
+
+  /* terminal card */
+  .term{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:7px;padding:13px 18px;
+    background:var(--chip);border-bottom:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);
+  }
+  .term-bar .tdot{width:11px;height:11px;border-radius:50%;background:var(--line-strong);flex:none}
+  .term-bar .cmd{margin-left:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term-bar .cmd b{color:var(--green);font-weight:600}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr}
+  .stat{padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+  .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .stat:nth-last-child(-n+2){border-bottom:none}
+  .stat .num{font-family:"JetBrains Mono",monospace;font-size:33px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .stat .num.green{color:var(--green)}
+  .stat .what{font-size:14.5px;color:var(--muted);line-height:1.45;margin-top:5px}
+  .stat .where{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);margin-top:7px;line-height:1.5}
+  .term-foot{
+    display:flex;align-items:center;gap:9px;padding:14px 18px;border-top:1px solid var(--line);
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);
+  }
+  .term-foot .dot{animation:none;width:7px;height:7px}
+
+  /* sections */
+  section{padding:96px 0}
+  section.alt{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:52px}
+  .sec-tag{
+    display:flex;align-items:center;gap:14px;font-family:"JetBrains Mono",monospace;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:600;
+  }
+  .sec-tag .n{color:var(--faint);font-weight:500}
+  .sec-tag::after{content:"";width:34px;height:1px;background:var(--green);opacity:.55;order:2}
+  .sec-tag span:last-child{order:3}
+  h2{
+    font-family:"Inter Tight","Inter",sans-serif;font-size:clamp(34px,4.6vw,48px);
+    font-weight:750;letter-spacing:-.03em;line-height:1.1;margin:16px 0 0;
+  }
+  .sec-sub{color:var(--muted);font-size:17.5px;margin:16px 0 0;max-width:40em}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:56px;align-items:start}
+  .id-card{
+    background:var(--term-bg);color:var(--term-ink);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);position:sticky;top:96px;
+  }
+  .id-card .term-bar{background:rgba(255,255,255,.05);border-bottom-color:rgba(255,255,255,.09);color:var(--term-dim)}
+  .id-card .term-bar .tdot{background:rgba(255,255,255,.22)}
+  .id-body{padding:34px 30px 28px}
+  .monogram{
+    width:84px;height:84px;border-radius:20px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#0d8a60,#065f42);color:#fff;
+    font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:700;letter-spacing:.02em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .id-name{font-family:"Inter Tight",sans-serif;font-size:25px;font-weight:700;letter-spacing:-.02em;margin:22px 0 2px;color:#f2f7f3}
+  .id-role{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:#4cc79a;line-height:1.8}
+  .id-lines{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+    font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:2.05;color:var(--term-dim)}
+  .id-lines b{color:var(--term-ink);font-weight:500}
+  .id-lines .prompt{color:#4cc79a}
+  .cursor{display:inline-block;width:8px;height:15px;background:#4cc79a;vertical-align:-2px;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .about-text p{margin:0 0 20px;color:var(--muted);font-size:17px}
+  .about-text p:first-child{color:var(--ink);font-size:18.5px}
+  .about-text b{color:var(--ink);font-weight:600}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+  .fact .k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  .fact .v{font-weight:650;font-size:16.5px;margin-top:7px;line-height:1.45}
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+  .focus{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 28px;display:flex;flex-direction:column;
+  }
+  .focus .ic{
+    width:46px;height:46px;border-radius:12px;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;margin-bottom:20px;
+  }
+  .focus .ic svg{width:22px;height:22px}
+  .focus h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:0 0 10px}
+  .focus p{color:var(--muted);font-size:15px;margin:0 0 20px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
+    background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:4px 10px;line-height:1.5;
+  }
+
+  /* experience */
+  .timeline{position:relative;margin-top:8px}
+  .job{display:grid;grid-template-columns:210px 1fr;gap:0 44px;position:relative;padding-bottom:8px}
+  .job-when{text-align:right;padding-top:4px}
+  .job-when .dates{font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600}
+  .job-when .dur{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--faint);margin-top:4px}
+  .job-when .place{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .job-main{position:relative;padding-left:38px;padding-bottom:44px;border-left:1px solid var(--line-strong)}
+  .job-main::before{
+    content:"";position:absolute;left:-7px;top:5px;width:13px;height:13px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 0 4px var(--green-soft),0 0 0 5px var(--line-strong);
+  }
+  .job-main h3{font-size:24px;font-weight:750;letter-spacing:-.02em;margin:0}
+  .job-main .org{color:var(--green);font-weight:650;font-size:16.5px;margin-top:5px}
+  .job-main .scope{color:var(--muted);font-size:15px;margin-top:2px}
+  .job-main ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
+  .job-main li{position:relative;padding-left:24px;color:var(--muted);font-size:16px}
+  .job-main li::before{content:"–";position:absolute;left:2px;color:var(--faint)}
+  .job-main li b{color:var(--ink);font-weight:600}
+  .avail-note{
+    margin-top:6px;background:var(--green-tint);border:1px solid var(--green-soft);
+    border-radius:var(--radius);padding:26px 30px;display:flex;gap:18px;align-items:flex-start;
+  }
+  .avail-note .dot{margin-top:9px}
+  .avail-note p{margin:0;color:var(--muted);font-size:16px}
+  .avail-note b{color:var(--ink)}
+
+  /* skills */
+  .skill-table{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .skill-row{display:grid;grid-template-columns:290px 1fr;gap:12px 40px;padding:28px 32px;border-bottom:1px solid var(--line)}
+  .skill-row:last-child{border-bottom:none}
+  .skill-row .cat{display:flex;gap:14px;align-items:baseline}
+  .skill-row .cat .n{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--green);font-weight:700}
+  .skill-row .cat h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.4}
+  .skill-row .chips{gap:8px}
+  .skill-row .chip{font-family:"Inter",sans-serif;font-size:13.5px;padding:6px 13px;border-radius:8px;color:var(--ink);background:var(--bg-soft)}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px}
+  .edu-col h3.col-title{
+    display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px;
+  }
+  .edu-col h3.col-title svg{width:18px;height:18px;color:var(--green)}
+  .edu-item{padding:22px 0;border-bottom:1px solid var(--line)}
+  .edu-item:last-child{border-bottom:none}
+  .edu-item .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--faint)}
+  .edu-item .what{font-size:18.5px;font-weight:700;letter-spacing:-.015em;margin-top:6px;line-height:1.35}
+  .edu-item .where{color:var(--muted);font-size:15px;margin-top:3px}
+  .lang-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .lang-row .lvl{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--green);font-weight:600;white-space:nowrap}
+
+  /* contact */
+  .contact-card{
+    background:var(--term-bg);color:var(--term-ink);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .contact-card .term-bar{background:rgba(255,255,255,.05);border-bottom-color:rgba(255,255,255,.09);color:var(--term-dim)}
+  .contact-card .term-bar .tdot{background:rgba(255,255,255,.22)}
+  .contact-body{padding:56px 56px 50px}
+  .contact-body h2{color:#f2f7f3;margin-top:0}
+  .contact-body .sub{color:var(--term-dim);font-size:17px;margin:16px 0 0;max-width:36em}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn-light{background:#f2f7f3;color:#0e1512}
+  .btn-light:hover{background:#fff}
+  .btn-outline{background:transparent;border-color:rgba(255,255,255,.28);color:var(--term-ink)}
+  .btn-outline:hover{border-color:rgba(255,255,255,.55)}
+  .contact-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);
+    font-family:"JetBrains Mono",monospace;font-size:12.8px;color:var(--term-dim)}
+  .contact-meta b{color:var(--term-ink);font-weight:500}
+  footer{padding:36px 0 48px;color:var(--faint);font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+  footer .mono{font-size:12px}
+
+  #toTop{
+    position:fixed;right:20px;z-index:55;width:46px;height:46px;border-radius:12px;
+    bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--card);border:1px solid var(--line-strong);color:var(--muted);
+    display:none;place-items:center;
+    box-shadow:0 10px 26px -14px rgba(16,40,30,.4);
+  }
+  #toTop.show{display:grid}
+  #toTop svg{width:19px;height:19px}
+
+  html.js .reveal{transform:translateY(14px);transition:transform .65s ease}
+  html.js .reveal.in{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .dot,.cursor{animation:none}
+  }
+
+  @media (max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero .wrap{padding:56px 24px 72px}
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .id-card{position:static;max-width:520px}
+    .focus-grid{grid-template-columns:1fr}
+    .edu-grid{grid-template-columns:1fr;gap:44px}
+    section{padding:72px 0}
+  }
+  @media (max-width:760px){
+    nav.links{
+      display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 16px;gap:2px;
+    }
+    nav.links.open{display:flex}
+    nav.links a{padding:12px 14px;font-size:15.5px}
+    .menu-btn{display:grid}
+    .nav-cta .cta-text{display:none}
+    .nav-cta{padding:9px 13px}
+    .job{grid-template-columns:1fr;gap:0}
+    .job-when{text-align:left;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px;padding-left:38px}
+    .job-when .place{margin-top:0}
+    .skill-row{grid-template-columns:1fr;padding:24px 22px}
+    .facts{grid-template-columns:1fr 1fr}
+    .contact-body{padding:40px 26px 36px}
+    .lede{font-size:18px}
+    .term-bar{font-size:11px;padding:12px 14px}
+    .stat{padding:20px 18px 16px}
+    .stat .num{font-size:27px}
+  }
+  @media print{
+    header.nav,#toTop,#progress,.hero-actions,.contact-actions{display:none}
+    body{background:#fff}
+    section{padding:40px 0}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Shehroz Samar — home">
+      <span class="mark"><span>S<em>_</em></span></span> Shehroz Samar
+    </a>
+    <nav class="links" id="navLinks" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="mailto:shehrozresume@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      <span class="cta-text">Email me</span>
+    </a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="pill"><span class="dot" aria-hidden="true"></span><span>Open to opportunities in <b>Saudi Arabia</b> · transferable iqama</span></span>
+          <h1>Shehroz<br />Samar</h1>
+          <p class="roles">Linux System Administrator<span class="sep">/</span>Junior DevOps Engineer<span class="sep">/</span>IT Support Engineer</p>
+          <p class="lede">I keep Linux servers secure, patched and running — and automate the repetitive work around them with scripting, containers and cloud tooling.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              Get in touch
+            </a>
+            <a class="btn btn-ghost" href="#experience">View experience
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Jeddah, Saudi Arabia
+            </span>
+            <a href="mailto:shehrozresume@gmail.com">shehrozresume@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="term" role="img" aria-label="Summary: 2 years 8 months of Linux administration experience at Almaxi in Pakistan; works across AWS, Azure and Google Cloud; based in Jeddah and willing to relocate anywhere in Saudi Arabia; transferable iqama.">
+          <div class="term-bar" aria-hidden="true">
+            <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+            <span class="cmd"><b>shehroz@linux</b>:~$ whoami --summary</span>
+          </div>
+          <div class="stat-grid" aria-hidden="true">
+            <div class="stat">
+              <div class="num green">2y 8m</div>
+              <div class="what">Linux administration experience</div>
+              <div class="where">Almaxi · Samundri, Pakistan</div>
+            </div>
+            <div class="stat">
+              <div class="num">3 clouds</div>
+              <div class="what">platforms in the toolkit</div>
+              <div class="where">AWS · Azure · Google Cloud</div>
+            </div>
+            <div class="stat">
+              <div class="num">Jeddah</div>
+              <div class="what">based in Saudi Arabia, ready to relocate</div>
+              <div class="where">Anywhere in the Kingdom</div>
+            </div>
+            <div class="stat">
+              <div class="num">Iqama</div>
+              <div class="what">transferable, available to join</div>
+              <div class="where">Linux · DevOps · IT Support</div>
+            </div>
+          </div>
+          <div class="term-foot" aria-hidden="true"><span class="dot"></span> status: open to work</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag"><span class="n">01</span><span>About</span></div>
+        <h2>Linux first, automation always</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="id-card reveal" aria-hidden="true">
+          <div class="term-bar">
+            <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+            <span class="cmd">shehroz@linux:~$ id</span>
+          </div>
+          <div class="id-body">
+            <div class="monogram">SS</div>
+            <div class="id-name">Muhammad Shehroz Samar</div>
+            <div class="id-role">linux-admin · junior-devops · it-support</div>
+            <div class="id-lines">
+              <div><span class="prompt">$</span> location&nbsp;&nbsp;<b>Jeddah, Saudi Arabia</b></div>
+              <div><span class="prompt">$</span> relocate&nbsp;&nbsp;<b>anywhere in KSA</b></div>
+              <div><span class="prompt">$</span> iqama&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>transferable</b></div>
+              <div><span class="prompt">$</span> languages <b>English · Arabic (basic)</b></div>
+              <div><span class="prompt">$</span> <span class="cursor"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <p>I'm a Linux system administrator with <b>2 years and 8 months of hands-on experience</b> running Red Hat, Ubuntu and CentOS servers — user accounts, patching, web services, backups and the day-to-day troubleshooting that keeps systems dependable.</p>
+          <p>At <b>Almaxi in Samundri, Pakistan</b> (April 2022 – December 2024) I administered Linux infrastructure end to end: Apache and Nginx services, MySQL/PostgreSQL/MongoDB databases, DNS/DHCP and firewall configuration, and monitoring with tools such as Nagios, Zabbix, Prometheus and Grafana.</p>
+          <p>Alongside administration I've built a DevOps toolkit — <b>Docker and Kubernetes, Ansible, Terraform, Jenkins and GitLab CI</b>, across AWS, Azure and Google Cloud — and I'm now based in <b>Jeddah</b>, looking for Linux administration, junior DevOps or IT support roles anywhere in Saudi Arabia. My iqama is transferable.</p>
+          <div class="facts">
+            <div class="fact"><div class="k">Experience</div><div class="v">2 yrs 8 mos<br />Linux administration</div></div>
+            <div class="fact"><div class="k">Based in</div><div class="v">Jeddah, Saudi Arabia<br />open to relocate</div></div>
+            <div class="fact"><div class="k">Languages</div><div class="v">English (intermediate)<br />Arabic (basic)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg></div>
+          <h3>Linux administration</h3>
+          <p>Installing, hardening and maintaining Red Hat, Ubuntu and CentOS servers: patch cycles, user and access management, performance tuning, backup and disaster recovery.</p>
+          <div class="chips"><span class="chip">Red Hat</span><span class="chip">Ubuntu</span><span class="chip">CentOS</span><span class="chip">Apache</span><span class="chip">Nginx</span></div>
+        </article>
+        <article class="focus reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <h3>DevOps &amp; automation</h3>
+          <p>Scripting routine work away with Bash and PowerShell, configuring systems with Ansible, and shipping through containers and CI/CD pipelines on the major clouds.</p>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Ansible</span><span class="chip">Terraform</span><span class="chip">Jenkins</span></div>
+        </article>
+        <article class="focus reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+          <h3>Networking, security &amp; support</h3>
+          <p>TCP/IP, DNS, DHCP and firewall configuration, monitoring and alerting, and patient end-user support — finding the root cause instead of just restarting the service.</p>
+          <div class="chips"><span class="chip">TCP/IP</span><span class="chip">DNS / DHCP</span><span class="chip">Firewalls</span><span class="chip">Zabbix</span><span class="chip">Grafana</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag"><span class="n">02</span><span>Experience</span></div>
+        <h2>Where I've worked</h2>
+        <p class="sec-sub">Linux administration in Pakistan, now based in Saudi Arabia and looking for the next team to keep running.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <article class="job">
+          <div class="job-when">
+            <div class="dates">Apr 2022 – Dec 2024</div>
+            <div class="dur">2 yrs 8 mos</div>
+            <div class="place">Samundri, Pakistan</div>
+          </div>
+          <div class="job-main">
+            <h3>Linux Administrator</h3>
+            <div class="org">Almaxi</div>
+            <div class="scope">Linux systems · web services · databases · network services</div>
+            <ul>
+              <li>Administered <b>Red Hat, Ubuntu and CentOS</b> servers — installation, configuration, user account management, patch management and performance tuning.</li>
+              <li>Ran <b>Apache and Nginx</b> web services and administered <b>MySQL, PostgreSQL and MongoDB</b> databases, including backup and recovery routines.</li>
+              <li>Configured and troubleshot network services — <b>TCP/IP, DNS, DHCP and firewalls</b> — applying security best practices across systems.</li>
+              <li>Monitored system health with <b>Nagios, Zabbix, Prometheus and Grafana</b>, and supported virtualised environments on VMware, KVM and Hyper-V.</li>
+              <li>Automated repetitive administration with <b>Bash scripting</b> and configuration tooling, and documented procedures for the team.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="avail-note reveal">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>Currently in Jeddah and available for work.</b> I'm applying for Linux System Administrator, Junior DevOps Engineer and IT Support Engineer roles, and I'm willing to relocate anywhere in Saudi Arabia. My iqama is transferable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag"><span class="n">03</span><span>Skills</span></div>
+        <h2>Technical skills</h2>
+        <p class="sec-sub">The platforms and tools I work with across Linux administration, DevOps, cloud and IT support.</p>
+      </div>
+
+      <div class="skill-table reveal">
+        <div class="skill-row">
+          <div class="cat"><span class="n">01</span><h3>Linux &amp; Systems Administration</h3></div>
+          <div class="chips">
+            <span class="chip">Red Hat</span><span class="chip">Ubuntu</span><span class="chip">CentOS</span>
+            <span class="chip">Patch management</span><span class="chip">User account management</span>
+            <span class="chip">Performance tuning</span><span class="chip">Apache</span><span class="chip">Nginx</span>
+            <span class="chip">Backup &amp; disaster recovery</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">02</span><h3>DevOps &amp; Automation</h3></div>
+          <div class="chips">
+            <span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Ansible</span>
+            <span class="chip">Puppet</span><span class="chip">Chef</span><span class="chip">Terraform</span>
+            <span class="chip">CloudFormation</span><span class="chip">Jenkins</span><span class="chip">GitLab CI</span>
+            <span class="chip">CircleCI</span><span class="chip">Git</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">03</span><h3>Cloud Platforms</h3></div>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">Microsoft Azure</span><span class="chip">Google Cloud (GCP)</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">04</span><h3>Scripting</h3></div>
+          <div class="chips">
+            <span class="chip">Bash</span><span class="chip">PowerShell</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">05</span><h3>Networking &amp; Security</h3></div>
+          <div class="chips">
+            <span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">DHCP</span>
+            <span class="chip">Firewalls</span><span class="chip">Security best practices</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">06</span><h3>Monitoring &amp; Virtualization</h3></div>
+          <div class="chips">
+            <span class="chip">Nagios</span><span class="chip">Zabbix</span><span class="chip">Prometheus</span>
+            <span class="chip">Grafana</span><span class="chip">ELK Stack</span><span class="chip">Datadog</span>
+            <span class="chip">VMware</span><span class="chip">KVM</span><span class="chip">Hyper-V</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="cat"><span class="n">07</span><h3>Databases &amp; Ways of Working</h3></div>
+          <div class="chips">
+            <span class="chip">MySQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span>
+            <span class="chip">Agile</span><span class="chip">Documentation</span><span class="chip">IT support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag"><span class="n">04</span><span>Education</span></div>
+        <h2>Education &amp; languages</h2>
+      </div>
+
+      <div class="edu-grid reveal">
+        <div class="edu-col">
+          <h3 class="col-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+            Education
+          </h3>
+          <div class="edu-item">
+            <div class="when">2022 – 2024</div>
+            <div class="what">Diploma in DevOps and Cloud Advancement</div>
+            <div class="where">Al Nafi</div>
+          </div>
+          <div class="edu-item">
+            <div class="when">2020</div>
+            <div class="what">F.A IT</div>
+            <div class="where">Degree College Samundri, Pakistan</div>
+          </div>
+        </div>
+
+        <div class="edu-col">
+          <h3 class="col-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></svg>
+            Languages
+          </h3>
+          <div class="edu-item lang-row">
+            <div>
+              <div class="what" style="margin-top:0">English</div>
+              <div class="where">Working proficiency</div>
+            </div>
+            <span class="lvl">INTERMEDIATE</span>
+          </div>
+          <div class="edu-item lang-row">
+            <div>
+              <div class="what" style="margin-top:0">Arabic</div>
+              <div class="where">Everyday basics, improving</div>
+            </div>
+            <span class="lvl">BASIC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="term-bar" aria-hidden="true">
+          <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+          <span class="cmd">shehroz@linux:~$ ./contact --hire</span>
+        </div>
+        <div class="contact-body">
+          <h2>Let's talk about your<br />next Linux or DevOps hire</h2>
+          <p class="sub">I'm based in Jeddah, my iqama is transferable, and I'm ready to relocate anywhere in Saudi Arabia for the right role. The fastest way to reach me is email — I reply promptly.</p>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:shehrozresume@gmail.com?subject=Job%20opportunity%20for%20Shehroz%20Samar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              shehrozresume@gmail.com
+            </a>
+            <button class="btn btn-outline" id="copyEmail" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyLabel">Copy email</span>
+            </button>
+          </div>
+          <div class="contact-meta">
+            <span>location <b>Jeddah, Saudi Arabia</b></span>
+            <span>relocate <b>anywhere in KSA</b></span>
+            <span>iqama <b>transferable</b></span>
+            <span>roles <b>Linux Admin · Junior DevOps · IT Support</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Muhammad Shehroz Samar</span>
+    <span class="mono">shehroz@linux:~$ exit 0</span>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* theme toggle (session only) */
+  var root = document.documentElement;
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  /* mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  navLinks.addEventListener("click", function(e){
+    if (e.target.tagName === "A") {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* scroll progress + back to top */
+  var progress = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    toTop.classList.toggle("show", window.scrollY > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* active nav link */
+  var links = navLinks.querySelectorAll("a");
+  var sections = ["about","experience","skills","education","contact"]
+    .map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if ("IntersectionObserver" in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          links.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+
+  /* copy email */
+  var copyBtn = document.getElementById("copyEmail");
+  var copyLabel = document.getElementById("copyLabel");
+  copyBtn.addEventListener("click", function(){
+    var email = "shehrozresume@gmail.com";
+    function done(){
+      copyLabel.textContent = "Copied!";
+      setTimeout(function(){ copyLabel.textContent = "Copy email"; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { copyLabel.textContent = email; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
